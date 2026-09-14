@@ -1,0 +1,60 @@
+using System.Net;
+using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ERP.Web.Middleware;
+
+public class ErrorHandlingMiddleware
+{
+    private readonly RequestDelegate _next;
+    private readonly ILogger<ErrorHandlingMiddleware> _logger;
+
+    public ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorHandlingMiddleware> logger)
+    {
+        _next = next;
+        _logger = logger;
+    }
+
+    public async Task InvokeAsync(HttpContext context)
+    {
+        try
+        {
+            await _next(context);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "An unhandled exception occurred");
+            await HandleExceptionAsync(context, ex);
+        }
+    }
+
+    private static async Task HandleExceptionAsync(HttpContext context, Exception exception)
+    {
+        var (statusCode, message) = exception switch
+        {
+            ArgumentException ex => (HttpStatusCode.BadRequest, ex.Message),
+            KeyNotFoundException ex => (HttpStatusCode.NotFound, ex.Message),
+            UnauthorizedAccessException ex => (HttpStatusCode.Unauthorized, ex.Message),
+            InvalidOperationException ex => (HttpStatusCode.Conflict, ex.Message),
+            _ => (HttpStatusCode.InternalServerError, "An internal server error occurred.")
+        };
+
+        var response = new ProblemDetails
+        {
+            Status = (int)statusCode,
+            Title = message,
+            Detail = exception.Message,
+            Instance = context.Request.Path
+        };
+
+        context.Response.ContentType = "application/problem+json";
+        context.Response.StatusCode = (int)statusCode;
+
+        var json = JsonSerializer.Serialize(response, new JsonSerializerOptions
+        {
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        });
+
+        await context.Response.WriteAsync(json);
+    }
+}
