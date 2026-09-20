@@ -16,3 +16,11 @@ public class Dashboard : BaseEntity, IAuditableEntity
     public ICollection<DashboardWidget> Widgets { get; set; } = new List<DashboardWidget>();
     public ICollection<DashboardShare> Shares { get; set; } = new List<DashboardShare>();
 }
+
+public enum DashboardStatus
+{
+    Draft,
+    Active,
+    Inactive,
+    Archived
+}

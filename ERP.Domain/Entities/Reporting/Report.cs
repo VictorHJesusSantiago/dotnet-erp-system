@@ -33,3 +33,11 @@ public enum ReportCategory
     CRM,
     Custom
 }
+
+public enum ReportStatus
+{
+    Draft,
+    Active,
+    Inactive,
+    Archived
+}
