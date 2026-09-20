@@ -1,14 +1,15 @@
-using ERP.Domain.Entities.ProjectManagement;
+using ProjectTask = ERP.Domain.Entities.ProjectManagement.Task;
+using ProjectTaskStatus = ERP.Domain.Entities.ProjectManagement.TaskStatus;
 
 namespace ERP.Application.Interfaces;
 
 public interface ITaskService
 {
-    Task<Task?> GetByIdAsync(Guid id);
-    Task<IReadOnlyList<Task>> GetByProjectAsync(Guid projectId);
-    Task<Task> CreateAsync(Task task);
-    Task UpdateAsync(Task task);
-    Task DeleteAsync(Guid id);
-    Task AssignAsync(Guid taskId, string assigneeId);
-    Task UpdateStatusAsync(Guid taskId, TaskStatus status);
+    System.Threading.Tasks.Task<ProjectTask?> GetByIdAsync(Guid id);
+    System.Threading.Tasks.Task<IReadOnlyList<ProjectTask>> GetByProjectAsync(Guid projectId);
+    System.Threading.Tasks.Task<ProjectTask> CreateAsync(ProjectTask task);
+    System.Threading.Tasks.Task UpdateAsync(ProjectTask task);
+    System.Threading.Tasks.Task DeleteAsync(Guid id);
+    System.Threading.Tasks.Task AssignAsync(Guid taskId, string assigneeId);
+    System.Threading.Tasks.Task UpdateStatusAsync(Guid taskId, ProjectTaskStatus status);
 }

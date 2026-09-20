@@ -1,14 +1,14 @@
-using ERP.Domain.Entities.ProjectManagement;
+using ProjectEntity = ERP.Domain.Entities.ProjectManagement.Project;
 
 namespace ERP.Application.Interfaces;
 
 public interface IProjectService
 {
-    Task<Project?> GetByIdAsync(Guid id);
-    Task<IReadOnlyList<Project>> GetAllAsync();
-    Task<Project> CreateAsync(Project project);
-    Task UpdateAsync(Project project);
-    Task DeleteAsync(Guid id);
-    Task<Project?> GetByCodeAsync(string code);
-    Task<IReadOnlyList<Project>> GetActiveProjectsAsync();
+    System.Threading.Tasks.Task<ProjectEntity?> GetByIdAsync(Guid id);
+    System.Threading.Tasks.Task<IReadOnlyList<ProjectEntity>> GetAllAsync();
+    System.Threading.Tasks.Task<ProjectEntity> CreateAsync(ProjectEntity project);
+    System.Threading.Tasks.Task UpdateAsync(ProjectEntity project);
+    System.Threading.Tasks.Task DeleteAsync(Guid id);
+    System.Threading.Tasks.Task<ProjectEntity?> GetByCodeAsync(string code);
+    System.Threading.Tasks.Task<IReadOnlyList<ProjectEntity>> GetActiveProjectsAsync();
 }
