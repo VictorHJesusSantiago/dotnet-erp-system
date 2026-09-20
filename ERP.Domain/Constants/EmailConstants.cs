@@ -22,5 +22,5 @@ public static class EmailConstants
     public const int MaxRetryCount = 10;
     public const int DefaultExpiryHours = 24;
     public const int MaxExpiryHours = 168;
-    public const string[] AllowedAttachmentTypes = { ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".txt", ".csv", ".png", ".jpg", ".jpeg" };
+    public static readonly string[] AllowedAttachmentTypes = { ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".txt", ".csv", ".png", ".jpg", ".jpeg" };
 }

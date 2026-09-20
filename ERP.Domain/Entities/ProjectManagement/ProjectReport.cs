@@ -27,3 +27,12 @@ public enum ReportCategory
     Financial,
     Custom
 }
+
+public enum ReportStatus
+{
+    Draft,
+    Submitted,
+    Approved,
+    Rejected,
+    Archived
+}
