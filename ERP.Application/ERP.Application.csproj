@@ -5,11 +5,25 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="12.0.1" />
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
     <PackageReference Include="FluentValidation" Version="11.9.0" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.9.0" />
     <PackageReference Include="MediatR" Version="12.2.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="DTOs\**\*Command.cs" />
+    <Compile Remove="DTOs\Finance\AssetDto.cs" />
+    <Compile Remove="DTOs\Finance\BudgetDto.cs" />
+    <Compile Remove="DTOs\Finance\TaxDto.cs" />
+    <Compile Remove="DTOs\HR\AttendanceDto.cs" />
+    <Compile Remove="DTOs\HR\LeaveDto.cs" />
+    <Compile Remove="DTOs\HR\PayrollDto.cs" />
+    <Compile Remove="DTOs\HR\PerformanceReviewDto.cs" />
+    <Compile Remove="DTOs\HR\TrainingDto.cs" />
+    <Compile Remove="DTOs\Inventory\StockDto.cs" />
+    <Compile Remove="DTOs\Inventory\WarehouseDto.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ERP.Domain\ERP.Domain.csproj" />
