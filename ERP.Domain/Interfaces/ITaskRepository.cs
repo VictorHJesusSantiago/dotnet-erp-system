@@ -1,11 +1,13 @@
 using ERP.Domain.Entities.ProjectManagement;
+using ProjectTask = ERP.Domain.Entities.ProjectManagement.Task;
+using ProjectTaskStatus = ERP.Domain.Entities.ProjectManagement.TaskStatus;
 
 namespace ERP.Domain.Interfaces;
 
-public interface ITaskRepository : IRepository<Task>
+public interface ITaskRepository : IRepository<ProjectTask>
 {
-    Task<IReadOnlyList<Task>> GetByProjectAsync(Guid projectId);
-    Task<IReadOnlyList<Task>> GetByAssigneeAsync(string assigneeId);
-    Task<IReadOnlyList<Task>> GetByStatusAsync(TaskStatus status);
-    Task<Task?> GetWithDependenciesAsync(Guid id);
+    Task<IReadOnlyList<ProjectTask>> GetByProjectAsync(Guid projectId);
+    Task<IReadOnlyList<ProjectTask>> GetByAssigneeAsync(string assigneeId);
+    Task<IReadOnlyList<ProjectTask>> GetByStatusAsync(ProjectTaskStatus status);
+    Task<ProjectTask?> GetWithDependenciesAsync(Guid id);
 }
