@@ -1,4 +1,5 @@
 using ERP.Application.DTOs.ProjectManagement;
+using ERP.Domain.Entities.ProjectManagement;
 using MediatR;
 
 namespace ERP.Application.Features.ProjectManagement.Projects.Queries;

@@ -1,5 +1,8 @@
 using ERP.Application.DTOs.ProjectManagement;
 using MediatR;
+using DependencyKind = ERP.Domain.Entities.ProjectManagement.DependencyType;
+using ProjectTaskPriority = ERP.Domain.Entities.ProjectManagement.TaskPriority;
+using ProjectTaskStatus = ERP.Domain.Entities.ProjectManagement.TaskStatus;
 
 namespace ERP.Application.Features.ProjectManagement.Projects.Commands;
 
@@ -47,7 +50,7 @@ public record CreateTaskCommand(
     string Name,
     string? Description,
     Guid? AssigneeId,
-    TaskPriority Priority,
+    ProjectTaskPriority Priority,
     DateTime? StartDate,
     DateTime? DueDate,
     decimal? EstimatedHours
@@ -58,8 +61,8 @@ public record UpdateTaskCommand(
     string Name,
     string? Description,
     Guid? AssigneeId,
-    TaskPriority Priority,
-    TaskStatus Status,
+    ProjectTaskPriority Priority,
+    ProjectTaskStatus Status,
     DateTime? StartDate,
     DateTime? DueDate,
     decimal? EstimatedHours,
@@ -71,7 +74,7 @@ public record DeleteTaskCommand(Guid Id) : IRequest<Unit>;
 public record AddTaskDependencyCommand(
     Guid TaskId,
     Guid DependsOnTaskId,
-    DependencyType Type
+    DependencyKind Type
 ) : IRequest<Unit>;
 
 public record RemoveTaskDependencyCommand(Guid TaskId, Guid DependsOnTaskId) : IRequest<Unit>;
