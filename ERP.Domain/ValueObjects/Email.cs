@@ -1,4 +1,5 @@
 using ERP.Domain.Common;
+using ERP.Domain.Exceptions;
 using System.Text.RegularExpressions;
 
 namespace ERP.Domain.ValueObjects;
