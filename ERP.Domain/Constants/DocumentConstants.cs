@@ -20,5 +20,5 @@ public static class DocumentConstants
     public const long MaxFileSizeBytes = 104857600;
     public const int MaxVersionsPerDocument = 100;
     public const int MaxApproversPerDocument = 20;
-    public const string[] AllowedFileTypes = { ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".csv", ".jpg", ".jpeg", ".png", ".gif" };
+    public static readonly string[] AllowedFileTypes = { ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".txt", ".csv", ".jpg", ".jpeg", ".png", ".gif" };
 }

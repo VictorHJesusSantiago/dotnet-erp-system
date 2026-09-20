@@ -1,4 +1,5 @@
 using FluentValidation;
+using ERP.Domain.Entities.ProjectManagement;
 
 namespace ERP.Application.Validators.Features.ProjectManagement;
 
