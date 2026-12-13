@@ -61,7 +61,7 @@ public class UpdateEmployeeHandler : IRequestHandler<UpdateEmployeeCommand, Unit
         employee.ManagerId = request.ManagerId;
         employee.EmploymentStatus = request.EmploymentStatus;
         employee.BaseSalary = request.BaseSalary;
-        employee.LastModifiedAt = DateTime.UtcNow;
+        employee.UpdatedAt = DateTime.UtcNow;
 
         await _repository.UpdateAsync(employee, cancellationToken);
         return Unit.Value;
