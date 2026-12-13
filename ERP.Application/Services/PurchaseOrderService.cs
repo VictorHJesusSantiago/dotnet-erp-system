@@ -24,11 +24,16 @@ public class PurchaseOrderService : IPurchaseOrderService
     public async Task DeleteAsync(Guid id) => await _purchaseOrderRepository.DeleteAsync(id);
     public async Task<PurchaseOrder?> GetByOrderNumberAsync(string orderNumber) =>
         await _purchaseOrderRepository.GetByOrderNumberAsync(orderNumber);
-    public async Task ApproveAsync(Guid id)
+    public async Task ApproveAsync(Guid id, string approvedBy)
     {
         var order = await _purchaseOrderRepository.GetByIdAsync(id);
         if (order == null) throw new Exception("Purchase order not found.");
+        if (!string.IsNullOrWhiteSpace(order.CreatedBy)
+            && string.Equals(order.CreatedBy, approvedBy, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("The creator cannot approve the same purchase order.");
+
         order.Status = PurchaseOrderStatus.Approved;
+        order.ApprovedBy = approvedBy;
         order.ApprovedAt = DateTime.UtcNow;
         await _purchaseOrderRepository.UpdateAsync(order);
     }
