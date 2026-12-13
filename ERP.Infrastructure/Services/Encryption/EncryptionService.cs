@@ -68,7 +68,16 @@ public class EncryptionService : IEncryptionService
     public bool VerifyPassword(string password, string salt, string hash)
     {
         var computedHash = HashPassword(password, salt);
-        return computedHash == hash;
+        try
+        {
+            return CryptographicOperations.FixedTimeEquals(
+                Convert.FromBase64String(computedHash),
+                Convert.FromBase64String(hash));
+        }
+        catch (FormatException)
+        {
+            return false;
+        }
     }
 
     public string GenerateSalt()

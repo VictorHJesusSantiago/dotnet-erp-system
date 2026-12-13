@@ -13,12 +13,11 @@ using ERP.Domain.Entities.Settings;
 using ERP.Domain.Entities.Email;
 using ERP.Domain.Entities.Notification;
 using ERP.Domain.Entities.Integration;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace ERP.Infrastructure.Data;
 
-public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+public class ApplicationDbContext : DbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
@@ -118,6 +117,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<KPI> KPIs => Set<KPI>();
     public DbSet<KPITarget> KPITargets => Set<KPITarget>();
 
+    public DbSet<ApplicationUser> Users => Set<ApplicationUser>();
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<Permission> Permissions => Set<Permission>();
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
