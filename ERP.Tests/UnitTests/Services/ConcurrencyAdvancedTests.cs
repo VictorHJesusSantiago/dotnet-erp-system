@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedConcurrencyTests
+public class ApiResponseAdvancedConcurrencyTestsFromConcurrencyAdvancedTests
 {
     [Fact]
     public void ApiResponse_ConcurrentAccess()
@@ -30,7 +30,7 @@ public class ApiResponseAdvancedConcurrencyTests
     }
 }
 
-public class PaginatedListAdvancedConcurrencyTests
+public class PaginatedListAdvancedConcurrencyTestsFromConcurrencyAdvancedTests
 {
     [Fact]
     public void PaginatedList_ConcurrentAccess()

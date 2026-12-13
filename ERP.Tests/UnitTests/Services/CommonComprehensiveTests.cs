@@ -179,7 +179,7 @@ public class ImportRequestTests
     }
 }
 
-public class ImportErrorTests
+public class ImportErrorTestsFromCommonComprehensiveTests
 {
     [Fact]
     public void Should_Set_Error_Details()
