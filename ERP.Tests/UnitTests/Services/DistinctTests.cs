@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedDistinctTests
+public class ApiResponseAdvancedDistinctTestsFromDistinctTests
 {
     [Fact]
     public void Distinct_ApiResponses_By_Data()
@@ -35,7 +35,7 @@ public class ApiResponseAdvancedDistinctTests
     }
 }
 
-public class PaginatedListAdvancedDistinctTests
+public class PaginatedListAdvancedDistinctTestsFromDistinctTests
 {
     [Fact]
     public void Distinct_PaginatedList_Items()
@@ -71,7 +71,7 @@ public class ChartDataAdvancedDistinctTests
     }
 }
 
-public class ImportErrorAdvancedDistinctTests
+public class ImportErrorAdvancedDistinctTestsFromDistinctTests
 {
     [Fact]
     public void Distinct_ImportErrors_By_Column()
@@ -88,7 +88,7 @@ public class ImportErrorAdvancedDistinctTests
     }
 }
 
-public class DashboardMetricAdvancedDistinctTests
+public class DashboardMetricAdvancedDistinctTestsFromDistinctTests
 {
     [Fact]
     public void Distinct_DashboardMetrics_By_Title()

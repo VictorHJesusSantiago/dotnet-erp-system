@@ -39,7 +39,7 @@ public class ApiResponseAdvancedHashSetOperationsTests
     }
 
     [Fact]
-    public void ApiResponse_HashSet Except()
+    public void ApiResponse_HashSet_Except()
     {
         var set1 = new HashSet<int> { 1, 2, 3, 4, 5 };
         var set2 = new HashSet<int> { 3, 4, 5, 6, 7 };

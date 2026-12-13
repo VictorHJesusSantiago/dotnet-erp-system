@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedMaxTests
+public class ApiResponseAdvancedMaxTestsFromMaxTests
 {
     [Fact]
     public void Max_ApiResponses()
@@ -47,7 +47,7 @@ public class ApiResponseAdvancedMaxTests
     }
 }
 
-public class PaginatedListAdvancedMaxTests
+public class PaginatedListAdvancedMaxTestsFromMaxTests
 {
     [Fact]
     public void Max_PaginatedList_Items()
@@ -83,7 +83,7 @@ public class ChartDataAdvancedMaxTests
     }
 }
 
-public class ImportErrorAdvancedMaxTests
+public class ImportErrorAdvancedMaxTestsFromMaxTests
 {
     [Fact]
     public void Max_ImportErrors()
@@ -99,7 +99,7 @@ public class ImportErrorAdvancedMaxTests
     }
 }
 
-public class DashboardMetricAdvancedMaxTests
+public class DashboardMetricAdvancedMaxTestsFromMaxTests
 {
     [Fact]
     public void Max_DashboardMetrics()
