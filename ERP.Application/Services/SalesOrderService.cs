@@ -26,11 +26,16 @@ public class SalesOrderService : ISalesOrderService
     public async Task DeleteAsync(Guid id) => await _salesOrderRepository.DeleteAsync(id);
     public async Task<SalesOrder?> GetByOrderNumberAsync(string orderNumber) =>
         await _salesOrderRepository.GetByOrderNumberAsync(orderNumber);
-    public async Task ApproveAsync(Guid id)
+    public async Task ApproveAsync(Guid id, string approvedBy)
     {
         var order = await _salesOrderRepository.GetByIdAsync(id);
         if (order == null) throw new SalesOrderNotFoundException(id.ToString());
+        if (!string.IsNullOrWhiteSpace(order.CreatedBy)
+            && string.Equals(order.CreatedBy, approvedBy, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("The creator cannot approve the same sales order.");
+
         order.Status = SalesOrderStatus.Confirmed;
+        order.ApprovedBy = approvedBy;
         order.ApprovedAt = DateTime.UtcNow;
         await _salesOrderRepository.UpdateAsync(order);
     }

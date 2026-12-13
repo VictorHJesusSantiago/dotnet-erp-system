@@ -26,6 +26,10 @@ public class JournalEntryService : IJournalEntryService
     {
         var entry = await _journalEntryRepository.GetByIdAsync(id);
         if (entry == null) throw new Exception("Journal entry not found.");
+        if (!string.IsNullOrWhiteSpace(entry.CreatedBy)
+            && string.Equals(entry.CreatedBy, approvedBy, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("The creator cannot approve the same journal entry.");
+
         entry.Status = JournalEntryStatus.Approved;
         entry.ApprovedBy = approvedBy;
         entry.ApprovedAt = DateTime.UtcNow;
