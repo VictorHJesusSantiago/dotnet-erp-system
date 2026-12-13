@@ -22,18 +22,18 @@
 
 ---
 
-[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![ASP.NET](https://img.shields.io/badge/ASP.NET%20Core-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)]()
-[![EF Core](https://img.shields.io/badge/EF%20Core-8.0.6-83B81A?style=for-the-badge&logo=entityframework&logoColor=white)]()
-[![Identity](https://img.shields.io/badge/Identity%20%2B%20JWT-8.0-FF6B35?style=for-the-badge)]()
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)]()
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![ASP.NET](https://img.shields.io/badge/ASP.NET%20Core-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)]()
+[![EF Core](https://img.shields.io/badge/EF%20Core-10.0.15-83B81A?style=for-the-badge&logo=entityframework&logoColor=white)]()
+[![JWT](https://img.shields.io/badge/JWT%20Bearer-10.0.15-FF6B35?style=for-the-badge)]()
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-2022-4169E1?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)]()
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)]()
 [![License](https://img.shields.io/badge/License-Educational-8B5CF6?style=for-the-badge)]()
 [![Status](https://img.shields.io/badge/Status-Reliable-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)]()
 
 <br/>
 
-> **A full DDD-style Enterprise Resource Planning backend on ASP.NET Core 8**
+> **A full DDD-style Enterprise Resource Planning backend on ASP.NET Core 10**
 > covering finance, HR, inventory, sales, CRM, manufacturing, project and reporting domains behind a JWT-secured REST API.
 
 <br/>
@@ -98,16 +98,16 @@
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
 
-**dotnet-erp-system** is a modern ERP backend built as an ASP.NET Core 8 solution following a Clean/Domain-Driven style. It is split across five projects — `ERP.Domain`, `ERP.Application`, `ERP.Infrastructure`, `ERP.Web` and `ERP.Tests` — exposing a JWT + ASP.NET Identity secured REST API with 36 controllers and ~121 domain entities spanning 17 business areas: Finance (general ledger, budgets, taxes, assets), HR (employees, payroll, performance, training), Inventory & Warehousing, Sales (orders, quotations, CRM), Supply Chain (purchasing, suppliers), Manufacturing (BOM, work orders, quality), Project Management, Reporting/KPI dashboards and Document/Email management.
+**dotnet-erp-system** is a modern ERP backend built as an ASP.NET Core 10 solution following a Clean/Domain-Driven style. It is split across five projects — `ERP.Domain`, `ERP.Application`, `ERP.Infrastructure`, `ERP.Web` and `ERP.Tests` — exposing a REST API that validates signed JWT bearer tokens and applies role policies with 36 controllers and ~121 domain entities spanning 17 business areas: Finance (general ledger, budgets, taxes, assets), HR (employees, payroll, performance, training), Inventory & Warehousing, Sales (orders, quotations, CRM), Supply Chain (purchasing, suppliers), Manufacturing (BOM, work orders, quality), Project Management, Reporting/KPI dashboards and Document/Email management.
 
-The system adds real-time signal over SignalR (chat, notifications, dashboards), background services for email/notification/sync processing, and a layered repository + interceptor data pipeline over EF Core with PostgreSQL (17 migrations) and Docker Compose orchestration.
+The system adds real-time signal over SignalR (chat, notifications, dashboards), background services for email/notification/sync processing, and a layered repository + interceptor data pipeline over EF Core with SQL Server (17 migrations) and Docker Compose orchestration.
 
 ### 🎯 System Objectives
 
 | Objective | Description |
 |-----------|-------------|
 | 🧩 **Modular domains** | 17 business areas as cohesive bounded contexts |
-| 🔐 **Secure API** | JWT + ASP.NET Identity role/permission-based access |
+| 🔐 **Secure API** | JWT bearer validation with role-based access policies |
 | ⚡ **Real-time** | SignalR hubs for chat, notifications and live dashboards |
 | 🔄 **Background jobs** | Email, notification and sync processing services |
 | 📊 **Reporting** | KPI dashboards, reports and scheduled reporting |
@@ -145,7 +145,7 @@ flowchart TB
         SVC2["Infrastructure services"]
     end
     subgraph DB["🐘 Data"]
-        PG[("PostgreSQL")]
+        PG[("SQL Server")]
     end
     CTRL --> SVC --> IF
     SVC --> DOM
@@ -155,7 +155,7 @@ flowchart TB
     BG --> SVC
 ```
 
-The Web layer orchestrates Application services; Infrastructure implements the Domain interfaces with EF Core and interceptors; PostgreSQL stores the schema defined by 17 EF migrations.
+The Web layer orchestrates Application services; Infrastructure implements the Domain interfaces with EF Core and interceptors; SQL Server stores the schema defined by 17 EF migrations.
 
 ---
 
@@ -171,15 +171,15 @@ The Web layer orchestrates Application services; Infrastructure implements the D
 <tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>🧠 Language</strong></td><td>C#</td><td>NET 8</td><td>All application logic — 930 files</td></tr>
+<tr><td><strong>🧠 Language</strong></td><td>C#</td><td>NET 10</td><td>All application logic — 930 files</td></tr>
 <tr><td><strong>🌐 Web</strong></td><td>ASP.NET Core</td><td>8.0</td><td>REST API + hosting</td></tr>
-<tr><td><strong>🗄️ Data</strong></td><td>EF Core</td><td>8.0.6</td><td>ORM, 17 migrations</td></tr>
-<tr><td><strong>🔐 Auth</strong></td><td>Identity + JwtBearer</td><td>8.0.6</td><td>Roles, permissions, tokens</td></tr>
+<tr><td><strong>🗄️ Data</strong></td><td>EF Core</td><td>10.0.15</td><td>ORM, 17 migrations</td></tr>
+<tr><td><strong>🔐 Auth</strong></td><td>JWT bearer</td><td>10.0.15</td><td>Roles, permissions, tokens</td></tr>
 <tr><td><strong>⚡ Real-time</strong></td><td>SignalR</td><td>Built-in</td><td>4 hubs</td></tr>
 <tr><td><strong>📊 Mapping</strong></td><td>Mapster</td><td>7.4.0</td><td>DTO mapping</td></tr>
 <tr><td><strong>🧪 Tests</strong></td><td>xUnit</td><td>8.0</td><td>309 tests (unit + integration)</td></tr>
 <tr><td><strong>🪵 Logging</strong></td><td>Serilog</td><td>7.0</td><td>Console + file sinks</td></tr>
-<tr><td><strong>🐳 Ops</strong></td><td>Docker Compose</td><td>—</td><td>PostgreSQL + app orchestration</td></tr>
+<tr><td><strong>🐳 Ops</strong></td><td>Docker Compose</td><td>—</td><td>SQL Server + app orchestration</td></tr>
 <tr><td><strong>⛔ Rate limit</strong></td><td>AspNetCoreRateLimit</td><td>5.0.0</td><td>API throttling</td></tr>
 </tbody>
 </table>
@@ -262,7 +262,7 @@ The `ERP.Domain/Entities` layer is organized per business area: Finance, HR, Inv
 
 </details>
 
-## 📋 Business Rules
+## 💼 Business Rules
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
@@ -307,7 +307,7 @@ The `ERP.Domain/Entities` layer is organized per business area: Finance, HR, Inv
 
 | ID | Category | Requirement | Target |
 |----|----------|-------------|--------|
-| **RNF-01** | 🔐 Security | Role/permission-based API access | JWT + Identity |
+| **RNF-01** | 🔐 Security | Role/permission-based API access | JWT bearer policies |
 | **RNF-02** | 📈 Scalability | Background processing decoupled from requests | BackgroundServices |
 | **RNF-03** | 📊 Observability | Structured logging + health checks | Serilog + HealthChecks |
 | **RNF-04** | 📱 Robustness | Rate-limited, filtered API | AspNetCoreRateLimit |
@@ -379,9 +379,9 @@ flowchart TD
 
 | Control | Implementation |
 |---------|---------------|
-| 🔑 **Authentication** | JWT bearer tokens via ASP.NET Identity |
+| 🔑 **Authentication** | JWT bearer tokens from a configured trusted issuer; this API does not currently issue credentials |
 | 🚦 **Authorization** | Roles (`RolesController`) + permission/group filters |
-| 🛡️ **Password hashing** | ASP.NET Identity built-in |
+| 🛡️ **Password hashing** | PBKDF2 helper exists but is not connected to a local login flow |
 | ⏱️ **Rate limiting** | AspNetCoreRateLimit in the web host |
 | 🪵 **Audit trail** | `AuditTrail` entity records user actions |
 
@@ -404,7 +404,7 @@ flowchart TD
 ### Prerequisites
 
 ```bash
-dotnet --version          # .NET 8 SDK
+dotnet --version          # .NET 10 SDK
 docker --version          # for the compose stack
 ```
 
@@ -487,8 +487,8 @@ Health checks (`ERP.Web/HealthChecks`) expose liveness/readiness endpoints; Seri
 
 *Seventeen business domains, one JWT-secured API*
 
-[![.NET](https://img.shields.io/badge/Powered%20by-ASP.NET%20Core%208-512BD4?style=flat-square&logo=dotnet&logoColor=white)]()
-[![EF](https://img.shields.io/badge/Data-EF%20Core%20%2B%20PostgreSQL-83B81A?style=flat-square&logo=postgresql&logoColor=white)]()
+[![.NET](https://img.shields.io/badge/Powered%20by-ASP.NET%20Core%2010-512BD4?style=flat-square&logo=dotnet&logoColor=white)]()
+[![EF](https://img.shields.io/badge/Data-EF%20Core%20%2B%20SQL%20Server-83B81A?style=flat-square&logo=microsoftsqlserver&logoColor=white)]()
 
 <br/>
 
