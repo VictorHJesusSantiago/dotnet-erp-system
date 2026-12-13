@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedReverseTests
+public class ApiResponseAdvancedReverseTestsFromReverseTests
 {
     [Fact]
     public void Reverse_ApiResponses()
@@ -30,7 +30,7 @@ public class ApiResponseAdvancedReverseTests
     }
 }
 
-public class PaginatedListAdvancedReverseTests
+public class PaginatedListAdvancedReverseTestsFromReverseTests
 {
     [Fact]
     public void Reverse_PaginatedList_Items()
@@ -68,7 +68,7 @@ public class ChartDataAdvancedReverseTests
     }
 }
 
-public class ImportErrorAdvancedReverseTests
+public class ImportErrorAdvancedReverseTestsFromReverseTests
 {
     [Fact]
     public void Reverse_ImportErrors()
@@ -80,7 +80,7 @@ public class ImportErrorAdvancedReverseTests
     }
 }
 
-public class DashboardMetricAdvancedReverseTests
+public class DashboardMetricAdvancedReverseTestsFromReverseTests
 {
     [Fact]
     public void Reverse_DashboardMetrics()

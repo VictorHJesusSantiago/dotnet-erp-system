@@ -9,7 +9,7 @@ using Xunit;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class IntegrationTests
+public class IntegrationTestsFromSerializationTests
 {
     [Fact]
     public void ApiResponse_Should_Be_Serializable()
