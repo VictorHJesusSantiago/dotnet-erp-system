@@ -17,10 +17,15 @@ public class NotificationService : INotificationService
         await _notificationRepository.GetByUserIdAsync(userId);
     public async Task<int> GetUnreadCountAsync(string userId) =>
         await _notificationRepository.GetUnreadCountAsync(userId);
-    public async Task MarkAsReadAsync(Guid notificationId)
+    public async Task MarkAsReadAsync(Guid notificationId, string userId)
     {
         var notification = await _notificationRepository.GetByIdAsync(notificationId);
-        if (notification != null) { notification.IsRead = true; notification.ReadDate = DateTime.UtcNow; await _notificationRepository.UpdateAsync(notification); }
+        if (notification != null && string.Equals(notification.UserId, userId, StringComparison.Ordinal))
+        {
+            notification.IsRead = true;
+            notification.ReadDate = DateTime.UtcNow;
+            await _notificationRepository.UpdateAsync(notification);
+        }
     }
     public async Task MarkAllAsReadAsync(string userId)
     {

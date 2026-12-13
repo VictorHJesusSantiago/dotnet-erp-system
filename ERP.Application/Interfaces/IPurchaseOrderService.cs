@@ -10,6 +10,6 @@ public interface IPurchaseOrderService
     Task UpdateAsync(PurchaseOrder purchaseOrder);
     Task DeleteAsync(Guid id);
     Task<PurchaseOrder?> GetByOrderNumberAsync(string orderNumber);
-    Task ApproveAsync(Guid id);
+    Task ApproveAsync(Guid id, string approvedBy);
     Task ReceiveAsync(Guid id, Guid goodsReceiptId);
 }

@@ -20,6 +20,12 @@ public class DocumentService : IDocumentService
     {
         var doc = await _documentRepository.GetByIdAsync(id);
         if (doc == null) throw new Exception("Document not found.");
+        if ((!string.IsNullOrWhiteSpace(doc.CreatedBy)
+                && string.Equals(doc.CreatedBy, approvedBy, StringComparison.OrdinalIgnoreCase))
+            || (!string.IsNullOrWhiteSpace(doc.OwnerId)
+                && string.Equals(doc.OwnerId, approvedBy, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidOperationException("The creator or owner cannot approve the same document.");
+
         doc.Status = DocumentStatus.Approved;
         await _documentRepository.UpdateAsync(doc);
         doc.AddDomainEvent(new DocumentApprovedEvent(doc, approvedBy));
