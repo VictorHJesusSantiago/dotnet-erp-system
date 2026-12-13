@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedDefaultIfEmptyTests
+public class ApiResponseAdvancedDefaultIfEmptyTestsFromDefaultIfEmptyTests
 {
     [Fact]
     public void DefaultIfEmpty_ApiResponses()
@@ -39,7 +39,7 @@ public class ApiResponseAdvancedDefaultIfEmptyTests
     }
 }
 
-public class PaginatedListAdvancedDefaultIfEmptyTests
+public class PaginatedListAdvancedDefaultIfEmptyTestsFromDefaultIfEmptyTests
 {
     [Fact]
     public void DefaultIfEmpty_PaginatedList_Items()
@@ -71,7 +71,7 @@ public class ChartDataAdvancedDefaultIfEmptyTests
     }
 }
 
-public class ImportErrorAdvancedDefaultIfEmptyTests
+public class ImportErrorAdvancedDefaultIfEmptyTestsFromDefaultIfEmptyTests
 {
     [Fact]
     public void DefaultIfEmpty_ImportErrors()
@@ -83,7 +83,7 @@ public class ImportErrorAdvancedDefaultIfEmptyTests
     }
 }
 
-public class DashboardMetricAdvancedDefaultIfEmptyTests
+public class DashboardMetricAdvancedDefaultIfEmptyTestsFromDefaultIfEmptyTests
 {
     [Fact]
     public void DefaultIfEmpty_DashboardMetrics()

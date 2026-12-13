@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedCastTests
+public class ApiResponseAdvancedCastTestsFromCastTests
 {
     [Fact]
     public void Cast_ApiResponses()
@@ -35,7 +35,7 @@ public class ApiResponseAdvancedCastTests
     }
 }
 
-public class PaginatedListAdvancedCastTests
+public class PaginatedListAdvancedCastTestsFromCastTests
 {
     [Fact]
     public void Cast_PaginatedList_Items()
@@ -67,7 +67,7 @@ public class ChartDataAdvancedCastTests
     }
 }
 
-public class ImportErrorAdvancedCastTests
+public class ImportErrorAdvancedCastTestsFromCastTests
 {
     [Fact]
     public void Cast_ImportErrors()
@@ -83,7 +83,7 @@ public class ImportErrorAdvancedCastTests
     }
 }
 
-public class DashboardMetricAdvancedCastTests
+public class DashboardMetricAdvancedCastTestsFromCastTests
 {
     [Fact]
     public void Cast_DashboardMetrics()

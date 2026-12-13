@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedConcatTests
+public class ApiResponseAdvancedConcatTestsFromConcatTests
 {
     [Fact]
     public void Concat_ApiResponses()
@@ -32,7 +32,7 @@ public class ApiResponseAdvancedConcatTests
     }
 }
 
-public class PaginatedListAdvancedConcatTests
+public class PaginatedListAdvancedConcatTestsFromConcatTests
 {
     [Fact]
     public void Concat_PaginatedList_Items()
@@ -95,7 +95,7 @@ public class ChartDataAdvancedConcatTests
     }
 }
 
-public class ImportErrorAdvancedConcatTests
+public class ImportErrorAdvancedConcatTestsFromConcatTests
 {
     [Fact]
     public void Concat_ImportErrors()
@@ -107,7 +107,7 @@ public class ImportErrorAdvancedConcatTests
     }
 }
 
-public class DashboardMetricAdvancedConcatTests
+public class DashboardMetricAdvancedConcatTestsFromConcatTests
 {
     [Fact]
     public void Concat_DashboardMetrics()
