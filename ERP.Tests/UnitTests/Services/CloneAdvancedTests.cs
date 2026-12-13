@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedCloneTests
+public class ApiResponseAdvancedCloneTestsFromCloneAdvancedTests
 {
     [Fact]
     public void ApiResponse_Clone()
@@ -40,7 +40,7 @@ public class ApiResponseAdvancedCloneTests
     }
 }
 
-public class PaginatedListAdvancedCloneTests
+public class PaginatedListAdvancedCloneTestsFromCloneAdvancedTests
 {
     [Fact]
     public void PaginatedList_Clone()
@@ -60,7 +60,7 @@ public class PaginatedListAdvancedCloneTests
     }
 }
 
-public class ImportErrorAdvancedCloneTests
+public class ImportErrorAdvancedCloneTestsFromCloneAdvancedTests
 {
     [Fact]
     public void ImportError_Clone()
@@ -72,7 +72,7 @@ public class ImportErrorAdvancedCloneTests
     }
 }
 
-public class DashboardMetricAdvancedCloneTests
+public class DashboardMetricAdvancedCloneTestsFromCloneAdvancedTests
 {
     [Fact]
     public void DashboardMetric_Clone()

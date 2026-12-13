@@ -43,7 +43,7 @@ public class PDFService : IPDFService
         return await Task.FromResult(bytes);
     }
 
-    public async Task<byte[]> Generate payslipPdfAsync(object payslipData, CancellationToken cancellationToken = default)
+    public async Task<byte[]> GeneratePayslipPdfAsync(object payslipData, CancellationToken cancellationToken = default)
     {
         _logger.LogInformation("Generating payslip PDF");
         var json = System.Text.Json.JsonSerializer.Serialize(payslipData);

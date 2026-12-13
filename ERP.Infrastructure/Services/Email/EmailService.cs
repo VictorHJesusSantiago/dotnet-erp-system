@@ -67,7 +67,21 @@ public class EmailService : IEmailService
 
     public Task<string> GetTemplateAsync(string templateName, CancellationToken cancellationToken = default)
     {
-        var templatePath = Path.Combine(_settings.TemplatePath, $"{templateName}.html");
+        if (string.IsNullOrWhiteSpace(templateName)
+            || Path.IsPathRooted(templateName)
+            || templateName.IndexOfAny(new[] { '/', '\\' }) >= 0
+            || templateName is "." or "..")
+            throw new ArgumentException("A single email template name is required.", nameof(templateName));
+
+        var templateRoot = Path.GetFullPath(_settings.TemplatePath);
+        var templatePath = Path.GetFullPath($"{templateName}.html", templateRoot);
+        var relativePath = Path.GetRelativePath(templateRoot, templatePath);
+        if (Path.IsPathRooted(relativePath)
+            || relativePath == ".."
+            || relativePath.StartsWith($"..{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
+            || relativePath.StartsWith($"..{Path.AltDirectorySeparatorChar}", StringComparison.Ordinal))
+            throw new UnauthorizedAccessException("The requested template is outside the configured template directory.");
+
         if (!File.Exists(templatePath))
             throw new FileNotFoundException($"Email template '{templateName}' not found");
 
@@ -117,7 +131,7 @@ public class EmailService : IEmailService
         var template = await GetTemplateAsync(templateName, cancellationToken);
         foreach (var param in parameters)
         {
-            template = template.Replace($"{{{{{param.Key}}}}}", param.Value);
+            template = template.Replace($"{{{{{param.Key}}}}}", WebUtility.HtmlEncode(param.Value));
         }
         return template;
     }
