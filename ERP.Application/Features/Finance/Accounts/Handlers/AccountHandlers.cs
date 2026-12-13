@@ -52,7 +52,7 @@ public class UpdateAccountHandler : IRequestHandler<UpdateAccountCommand, Unit>
         account.Description = request.Description;
         account.ParentAccountId = request.ParentAccountId;
         account.AllowManualEntry = request.AllowManualEntry;
-        account.LastModifiedAt = DateTime.UtcNow;
+        account.UpdatedAt = DateTime.UtcNow;
 
         await _repository.UpdateAsync(account, cancellationToken);
         return Unit.Value;
