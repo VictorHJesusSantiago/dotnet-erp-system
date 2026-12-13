@@ -3,19 +3,20 @@ services:
   erp-api:
     build: .
     ports:
-      - "5000:80"
+      - "127.0.0.1:5000:80"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=ERP_System;User Id=sa;Password=YourPassword123!;TrustServerCertificate=True
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=ERP_System;User Id=sa;Password=${ERP_DB_SA_PASSWORD:?Set ERP_DB_SA_PASSWORD};TrustServerCertificate=True;Encrypt=True
+      - Jwt__Key=${ERP_JWT_SIGNING_KEY:?Set ERP_JWT_SIGNING_KEY to at least 32 random bytes}
     depends_on:
       - sqlserver
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
-      - SA_PASSWORD=YourPassword123!
+      - MSSQL_SA_PASSWORD=${ERP_DB_SA_PASSWORD:?Set ERP_DB_SA_PASSWORD}
       - ACCEPT_EULA=Y
     ports:
-      - "1433:1433"
+      - "127.0.0.1:1433:1433"
     volumes:
       - sqlserver-data:/var/opt/mssql
 volumes:
