@@ -10,7 +10,7 @@ public interface ISalesOrderService
     Task UpdateAsync(SalesOrder salesOrder);
     Task DeleteAsync(Guid id);
     Task<SalesOrder?> GetByOrderNumberAsync(string orderNumber);
-    Task ApproveAsync(Guid id);
+    Task ApproveAsync(Guid id, string approvedBy);
     Task ShipAsync(Guid id);
     Task CompleteAsync(Guid id);
 }
