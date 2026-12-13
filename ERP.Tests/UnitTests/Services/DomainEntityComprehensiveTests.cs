@@ -139,7 +139,7 @@ public class ValueObjectComprehensiveTests
     }
 }
 
-public class EnumerationComprehensiveTests
+public class EnumerationComprehensiveTestsFromDomainEntityComprehensiveTests
 {
     [Fact]
     public void Enumeration_Should_Have_DisplayName()
