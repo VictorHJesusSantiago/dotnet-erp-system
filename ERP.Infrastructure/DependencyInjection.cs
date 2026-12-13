@@ -30,6 +30,8 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+        if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException("Connection string 'DefaultConnection' must be configured outside source control.");
 
         services.AddScoped<AuditingInterceptor>();
         services.AddScoped<SoftDeleteInterceptor>();
@@ -61,6 +63,8 @@ public static class DependencyInjection
         services.AddScoped<IJournalEntryRepository, JournalEntryRepository>();
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();
+        services.AddScoped<IExternalSystemRepository, ExternalSystemRepository>();
+        services.AddScoped<ISyncLogRepository, SyncLogRepository>();
         services.AddScoped<IStockRepository, StockRepository>();
         services.AddScoped<IWorkOrderRepository, WorkOrderRepository>();
         services.AddScoped<ILeadRepository, LeadRepository>();
