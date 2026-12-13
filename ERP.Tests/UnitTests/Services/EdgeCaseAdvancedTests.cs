@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedEdgeCaseTests
+public class ApiResponseAdvancedEdgeCaseTestsFromEdgeCaseAdvancedTests
 {
     [Fact]
     public void ApiResponse_Single_Element()
@@ -44,7 +44,7 @@ public class ApiResponseAdvancedEdgeCaseTests
     }
 }
 
-public class PaginatedListAdvancedEdgeCaseTests
+public class PaginatedListAdvancedEdgeCaseTestsFromEdgeCaseAdvancedTests
 {
     [Fact]
     public void PaginatedList_Single_Page()
@@ -82,7 +82,7 @@ public class PaginatedListAdvancedEdgeCaseTests
     }
 }
 
-public class ImportErrorAdvancedEdgeCaseTests
+public class ImportErrorAdvancedEdgeCaseTestsFromEdgeCaseAdvancedTests
 {
     [Fact]
     public void ImportError_Single_Error()
@@ -99,7 +99,7 @@ public class ImportErrorAdvancedEdgeCaseTests
     }
 }
 
-public class DashboardMetricAdvancedEdgeCaseTests
+public class DashboardMetricAdvancedEdgeCaseTestsFromEdgeCaseAdvancedTests
 {
     [Fact]
     public void DashboardMetric_Single_Metric()

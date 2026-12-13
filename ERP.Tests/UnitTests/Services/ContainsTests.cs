@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedContainsTests
+public class ApiResponseAdvancedContainsTestsFromContainsTests
 {
     [Fact]
     public void Contains_ApiResponses()
@@ -29,7 +29,7 @@ public class ApiResponseAdvancedContainsTests
     }
 }
 
-public class PaginatedListAdvancedContainsTests
+public class PaginatedListAdvancedContainsTestsFromContainsTests
 {
     [Fact]
     public void Contains_PaginatedList_Items()
@@ -64,7 +64,7 @@ public class ChartDataAdvancedContainsTests
     }
 }
 
-public class ImportErrorAdvancedContainsTests
+public class ImportErrorAdvancedContainsTestsFromContainsTests
 {
     [Fact]
     public void Contains_ImportErrors()
@@ -75,7 +75,7 @@ public class ImportErrorAdvancedContainsTests
     }
 }
 
-public class DashboardMetricAdvancedContainsTests
+public class DashboardMetricAdvancedContainsTestsFromContainsTests
 {
     [Fact]
     public void Contains_DashboardMetrics()
