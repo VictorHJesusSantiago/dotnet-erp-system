@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedMemoryTests
+public class ApiResponseAdvancedMemoryTestsFromMemoryTests
 {
     [Fact]
     public void ApiResponse_LargeCollection()
@@ -29,7 +29,7 @@ public class ApiResponseAdvancedMemoryTests
     }
 }
 
-public class PaginatedListAdvancedMemoryTests
+public class PaginatedListAdvancedMemoryTestsFromMemoryTests
 {
     [Fact]
     public void PaginatedList_LargeCollection()

@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedIntersectTests
+public class ApiResponseAdvancedIntersectTestsFromIntersectTests
 {
     [Fact]
     public void Intersect_ApiResponses()
@@ -31,7 +31,7 @@ public class ApiResponseAdvancedIntersectTests
     }
 }
 
-public class PaginatedListAdvancedIntersectTests
+public class PaginatedListAdvancedIntersectTestsFromIntersectTests
 {
     [Fact]
     public void Intersect_PaginatedList_Items()
@@ -77,7 +77,7 @@ public class ChartDataAdvancedIntersectTests
     }
 }
 
-public class ImportErrorAdvancedIntersectTests
+public class ImportErrorAdvancedIntersectTestsFromIntersectTests
 {
     [Fact]
     public void Intersect_ImportErrors()
@@ -89,7 +89,7 @@ public class ImportErrorAdvancedIntersectTests
     }
 }
 
-public class DashboardMetricAdvancedIntersectTests
+public class DashboardMetricAdvancedIntersectTestsFromIntersectTests
 {
     [Fact]
     public void Intersect_DashboardMetrics()

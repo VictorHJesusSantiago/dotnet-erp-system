@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedSequenceEqualTests
+public class ApiResponseAdvancedSequenceEqualTestsFromSequenceEqualTests
 {
     [Fact]
     public void SequenceEqual_ApiResponses()
@@ -37,7 +37,7 @@ public class ApiResponseAdvancedSequenceEqualTests
     }
 }
 
-public class PaginatedListAdvancedSequenceEqualTests
+public class PaginatedListAdvancedSequenceEqualTestsFromSequenceEqualTests
 {
     [Fact]
     public void SequenceEqual_PaginatedList_Items()
@@ -87,7 +87,7 @@ public class ChartDataAdvancedSequenceEqualTests
     }
 }
 
-public class ImportErrorAdvancedSequenceEqualTests
+public class ImportErrorAdvancedSequenceEqualTestsFromSequenceEqualTests
 {
     [Fact]
     public void SequenceEqual_ImportErrors()
@@ -98,7 +98,7 @@ public class ImportErrorAdvancedSequenceEqualTests
     }
 }
 
-public class DashboardMetricAdvancedSequenceEqualTests
+public class DashboardMetricAdvancedSequenceEqualTestsFromSequenceEqualTests
 {
     [Fact]
     public void SequenceEqual_DashboardMetrics()
