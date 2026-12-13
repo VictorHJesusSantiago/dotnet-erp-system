@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedChunkTests
+public class ApiResponseAdvancedChunkTestsFromChunkTests
 {
     [Fact]
     public void Chunk_ApiResponses()
@@ -31,7 +31,7 @@ public class ApiResponseAdvancedChunkTests
     }
 }
 
-public class PaginatedListAdvancedChunkTests
+public class PaginatedListAdvancedChunkTestsFromChunkTests
 {
     [Fact]
     public void Chunk_PaginatedList_Items()
@@ -70,7 +70,7 @@ public class ChartDataAdvancedChunkTests
     }
 }
 
-public class ImportErrorAdvancedChunkTests
+public class ImportErrorAdvancedChunkTestsFromChunkTests
 {
     [Fact]
     public void Chunk_ImportErrors()
@@ -83,7 +83,7 @@ public class ImportErrorAdvancedChunkTests
     }
 }
 
-public class DashboardMetricAdvancedChunkTests
+public class DashboardMetricAdvancedChunkTestsFromChunkTests
 {
     [Fact]
     public void Chunk_DashboardMetrics()
