@@ -8,14 +8,16 @@ public class FileStorageService : IFileStorageService
 {
     private readonly FileStorageSettings _settings;
     private readonly ILogger<FileStorageService> _logger;
+    private readonly string _basePath;
 
     public FileStorageService(IOptions<FileStorageSettings> settings, ILogger<FileStorageService> logger)
     {
         _settings = settings.Value;
         _logger = logger;
+        _basePath = Path.GetFullPath(_settings.BasePath);
 
-        if (!Directory.Exists(_settings.BasePath))
-            Directory.CreateDirectory(_settings.BasePath);
+        if (!Directory.Exists(_basePath))
+            Directory.CreateDirectory(_basePath);
     }
 
     public async Task<string> UploadAsync(Stream fileStream, string fileName, string contentType, CancellationToken cancellationToken = default)
@@ -104,18 +106,40 @@ public class FileStorageService : IFileStorageService
 
     private string GetFilePath(string fileName)
     {
+        if (string.IsNullOrWhiteSpace(fileName)
+            || Path.IsPathRooted(fileName)
+            || fileName.IndexOfAny(new[] { '/', '\\' }) >= 0
+            || fileName is "." or "..")
+            throw new ArgumentException("A single file name is required.", nameof(fileName));
+
         var dateFolder = DateTime.UtcNow.ToString("yyyy/MM/dd");
-        return Path.Combine(_settings.BasePath, dateFolder, fileName);
+        return GetFullPath(Path.Combine(dateFolder, fileName));
     }
 
     private string GetRelativePath(string fullPath)
     {
-        return fullPath.Replace(_settings.BasePath, "").TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var relativePath = Path.GetRelativePath(_basePath, fullPath);
+        EnsurePathIsContained(relativePath);
+        return relativePath;
     }
 
     private string GetFullPath(string relativePath)
     {
-        return Path.Combine(_settings.BasePath, relativePath);
+        if (string.IsNullOrWhiteSpace(relativePath) || Path.IsPathRooted(relativePath))
+            throw new ArgumentException("A relative file path is required.", nameof(relativePath));
+
+        var fullPath = Path.GetFullPath(relativePath, _basePath);
+        EnsurePathIsContained(Path.GetRelativePath(_basePath, fullPath));
+        return fullPath;
+    }
+
+    private static void EnsurePathIsContained(string relativePath)
+    {
+        if (Path.IsPathRooted(relativePath)
+            || relativePath == ".."
+            || relativePath.StartsWith($"..{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
+            || relativePath.StartsWith($"..{Path.AltDirectorySeparatorChar}", StringComparison.Ordinal))
+            throw new UnauthorizedAccessException("The requested path is outside the configured storage directory.");
     }
 }
 
