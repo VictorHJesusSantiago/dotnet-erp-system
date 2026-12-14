@@ -1,11 +1,13 @@
 using ERP.Application.Interfaces;
 using ERP.Domain.Entities.Settings;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "AdminOnly")]
 public class SettingsController : ControllerBase
 {
     private readonly ISettingsService _settingsService;
