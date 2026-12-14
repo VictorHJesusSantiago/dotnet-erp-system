@@ -1,11 +1,14 @@
 using ERP.Application.DTOs.Finance;
 using ERP.Application.Interfaces;
+using ERP.Web.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "FinanceAccess")]
 public class JournalEntriesController : ControllerBase
 {
     private readonly IJournalEntryService _journalEntryService;
@@ -37,7 +40,9 @@ public class JournalEntriesController : ControllerBase
     [HttpPost("{id}/approve")]
     public async Task<IActionResult> Approve(Guid id)
     {
-        await _journalEntryService.ApproveAsync(id, "System");
+        var approverId = User.GetUserId();
+        if (string.IsNullOrWhiteSpace(approverId)) return Forbid();
+        await _journalEntryService.ApproveAsync(id, approverId);
         return NoContent();
     }
     [HttpPost("{id}/post")]
