@@ -32,10 +32,10 @@ public class ErrorHandlingMiddleware
     {
         var (statusCode, message) = exception switch
         {
-            ArgumentException ex => (HttpStatusCode.BadRequest, ex.Message),
-            KeyNotFoundException ex => (HttpStatusCode.NotFound, ex.Message),
-            UnauthorizedAccessException ex => (HttpStatusCode.Unauthorized, ex.Message),
-            InvalidOperationException ex => (HttpStatusCode.Conflict, ex.Message),
+            ArgumentException => (HttpStatusCode.BadRequest, "Invalid request."),
+            KeyNotFoundException => (HttpStatusCode.NotFound, "Resource not found."),
+            UnauthorizedAccessException => (HttpStatusCode.Unauthorized, "Unauthorized."),
+            InvalidOperationException => (HttpStatusCode.Conflict, "Request cannot be completed."),
             _ => (HttpStatusCode.InternalServerError, "An internal server error occurred.")
         };
 
@@ -43,7 +43,7 @@ public class ErrorHandlingMiddleware
         {
             Status = (int)statusCode,
             Title = message,
-            Detail = exception.Message,
+            Detail = null,
             Instance = context.Request.Path
         };
 

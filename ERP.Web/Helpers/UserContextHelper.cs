@@ -1,9 +1,10 @@
 using System.Security.Claims;
+using ERP.Application.Interfaces;
 using ERP.Web.Extensions;
 
 namespace ERP.Web.Helpers;
 
-public class UserContextHelper
+public class UserContextHelper : ICurrentUserProvider
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
 
@@ -12,10 +13,12 @@ public class UserContextHelper
         _httpContextAccessor = httpContextAccessor;
     }
 
+    public string? UserId => _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
     public Guid GetCurrentUserId()
     {
-        var userIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst(ClaimTypes.NameIdentifier);
-        if (userIdClaim != null && Guid.TryParse(userIdClaim.Value, out var userId))
+        var userIdClaim = UserId;
+        if (userIdClaim != null && Guid.TryParse(userIdClaim, out var userId))
             return userId;
         return Guid.Empty;
     }
