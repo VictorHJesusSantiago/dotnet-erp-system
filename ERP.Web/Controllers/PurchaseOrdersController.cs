@@ -1,11 +1,14 @@
 using ERP.Application.DTOs.SupplyChain;
 using ERP.Application.Interfaces;
+using ERP.Web.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "ManagerOrAbove")]
 public class PurchaseOrdersController : ControllerBase
 {
     private readonly IPurchaseOrderService _purchaseOrderService;
@@ -39,5 +42,11 @@ public class PurchaseOrdersController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
     }
     [HttpPost("{id}/approve")]
-    public async Task<IActionResult> Approve(Guid id) { await _purchaseOrderService.ApproveAsync(id); return NoContent(); }
+    public async Task<IActionResult> Approve(Guid id)
+    {
+        var approverId = User.GetUserId();
+        if (string.IsNullOrWhiteSpace(approverId)) return Forbid();
+        await _purchaseOrderService.ApproveAsync(id, approverId);
+        return NoContent();
+    }
 }

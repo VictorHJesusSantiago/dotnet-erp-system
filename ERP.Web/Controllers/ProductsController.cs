@@ -1,11 +1,13 @@
 using ERP.Application.DTOs.Inventory;
 using ERP.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "InventoryAccess")]
 public class ProductsController : ControllerBase
 {
     private readonly IProductService _productService;
