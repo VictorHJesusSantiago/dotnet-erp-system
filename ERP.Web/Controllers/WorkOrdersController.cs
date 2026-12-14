@@ -1,11 +1,13 @@
 using ERP.Application.DTOs.Manufacturing;
 using ERP.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "InventoryAccess")]
 public class WorkOrdersController : ControllerBase
 {
     private readonly IWorkOrderService _workOrderService;
