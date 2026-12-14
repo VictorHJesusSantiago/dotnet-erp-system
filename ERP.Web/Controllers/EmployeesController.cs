@@ -1,11 +1,13 @@
 using ERP.Application.DTOs.HR;
 using ERP.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "HRAccess")]
 public class EmployeesController : ControllerBase
 {
     private readonly IEmployeeService _employeeService;
