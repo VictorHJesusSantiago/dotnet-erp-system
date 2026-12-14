@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedMinTests
+public class ApiResponseAdvancedMinTestsFromMinTests
 {
     [Fact]
     public void Min_ApiResponses()
@@ -47,7 +47,7 @@ public class ApiResponseAdvancedMinTests
     }
 }
 
-public class PaginatedListAdvancedMinTests
+public class PaginatedListAdvancedMinTestsFromMinTests
 {
     [Fact]
     public void Min_PaginatedList_Items()
@@ -83,7 +83,7 @@ public class ChartDataAdvancedMinTests
     }
 }
 
-public class ImportErrorAdvancedMinTests
+public class ImportErrorAdvancedMinTestsFromMinTests
 {
     [Fact]
     public void Min_ImportErrors()
@@ -99,7 +99,7 @@ public class ImportErrorAdvancedMinTests
     }
 }
 
-public class DashboardMetricAdvancedMinTests
+public class DashboardMetricAdvancedMinTestsFromMinTests
 {
     [Fact]
     public void Min_DashboardMetrics()

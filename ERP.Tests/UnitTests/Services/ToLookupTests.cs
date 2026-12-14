@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedToLookupTests
+public class ApiResponseAdvancedToLookupTestsFromToLookupTests
 {
     [Fact]
     public void ToLookup_ApiResponses()
@@ -30,7 +30,7 @@ public class ApiResponseAdvancedToLookupTests
     }
 }
 
-public class PaginatedListAdvancedToLookupTests
+public class PaginatedListAdvancedToLookupTestsFromToLookupTests
 {
     [Fact]
     public void ToLookup_PaginatedList_Items()
@@ -70,7 +70,7 @@ public class ChartDataAdvancedToLookupTests
     }
 }
 
-public class ImportErrorAdvancedToLookupTests
+public class ImportErrorAdvancedToLookupTestsFromToLookupTests
 {
     [Fact]
     public void ToLookup_ImportErrors()
@@ -87,7 +87,7 @@ public class ImportErrorAdvancedToLookupTests
     }
 }
 
-public class DashboardMetricAdvancedToLookupTests
+public class DashboardMetricAdvancedToLookupTestsFromToLookupTests
 {
     [Fact]
     public void ToLookup_DashboardMetrics()
