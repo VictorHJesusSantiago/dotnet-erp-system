@@ -1,10 +1,12 @@
 using ERP.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "AdminOnly")]
 public class EmailController : ControllerBase
 {
     private readonly IEmailService _emailService;
