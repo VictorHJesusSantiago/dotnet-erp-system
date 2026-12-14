@@ -18,7 +18,7 @@ using FluentAssertions;
 
 namespace ERP.Tests.UnitTests.Services;
 
-public class ApiResponseAdvancedZipTests
+public class ApiResponseAdvancedZipTestsFromZipTests
 {
     [Fact]
     public void Zip_ApiResponses()
@@ -32,7 +32,7 @@ public class ApiResponseAdvancedZipTests
     }
 }
 
-public class PaginatedListAdvancedZipTests
+public class PaginatedListAdvancedZipTestsFromZipTests
 {
     [Fact]
     public void Zip_PaginatedList_Items()
@@ -78,7 +78,7 @@ public class ChartDataAdvancedZipTests
     }
 }
 
-public class ImportErrorAdvancedZipTests
+public class ImportErrorAdvancedZipTestsFromZipTests
 {
     [Fact]
     public void Zip_ImportErrors()
@@ -90,7 +90,7 @@ public class ImportErrorAdvancedZipTests
     }
 }
 
-public class DashboardMetricAdvancedZipTests
+public class DashboardMetricAdvancedZipTestsFromZipTests
 {
     [Fact]
     public void Zip_DashboardMetrics()
