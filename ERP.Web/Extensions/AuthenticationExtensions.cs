@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using System.Text;
-using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -11,8 +11,11 @@ public static class AuthenticationExtensions
 {
     public static IServiceCollection AddCustomAuthentication(this IServiceCollection services, IConfiguration configuration)
     {
-        var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT key not configured");
-        var key = Encoding.ASCII.GetBytes(jwtKey);
+        var key = GetJwtSigningKey(configuration);
+        var issuer = configuration["Jwt:Issuer"];
+        var audience = configuration["Jwt:Audience"];
+        if (string.IsNullOrWhiteSpace(issuer) || string.IsNullOrWhiteSpace(audience))
+            throw new InvalidOperationException("JWT issuer and audience must be configured.");
 
         services.AddAuthentication(options =>
         {
@@ -21,16 +24,16 @@ public static class AuthenticationExtensions
         })
         .AddJwtBearer(options =>
         {
-            options.RequireHttpsMetadata = false;
-            options.SaveToken = true;
+            options.RequireHttpsMetadata = true;
+            options.SaveToken = false;
             options.TokenValidationParameters = new TokenValidationParameters
             {
                 ValidateIssuerSigningKey = true,
                 IssuerSigningKey = new SymmetricSecurityKey(key),
                 ValidateIssuer = true,
-                ValidIssuer = configuration["Jwt:Issuer"],
+                ValidIssuer = issuer,
                 ValidateAudience = true,
-                ValidAudience = configuration["Jwt:Audience"],
+                ValidAudience = audience,
                 ValidateLifetime = true,
                 ClockSkew = TimeSpan.FromMinutes(5)
             };
@@ -50,6 +53,9 @@ public static class AuthenticationExtensions
 
         services.AddAuthorization(options =>
         {
+            options.FallbackPolicy = new AuthorizationPolicyBuilder()
+                .RequireAuthenticatedUser()
+                .Build();
             options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
             options.AddPolicy("ManagerOrAbove", policy => policy.RequireRole("Admin", "Manager"));
             options.AddPolicy("FinanceAccess", policy => policy.RequireRole("Admin", "Finance", "Accountant"));
@@ -63,8 +69,7 @@ public static class AuthenticationExtensions
 
     public static string GenerateJwtToken(this IConfiguration configuration, string userId, string email, IEnumerable<string> roles)
     {
-        var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT key not configured");
-        var key = Encoding.ASCII.GetBytes(jwtKey);
+        var key = GetJwtSigningKey(configuration);
 
         var claims = new List<Claim>
         {
@@ -79,22 +84,21 @@ public static class AuthenticationExtensions
         {
             Subject = new ClaimsIdentity(claims),
             Expires = DateTime.UtcNow.AddHours(1),
-            Issuer = configuration["Jwt:Issuer"],
-            Audience = configuration["Jwt:Audience"],
+            Issuer = configuration["Jwt:Issuer"] ?? throw new InvalidOperationException("JWT issuer not configured."),
+            Audience = configuration["Jwt:Audience"] ?? throw new InvalidOperationException("JWT audience not configured."),
             SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
         };
 
-        var tokenHandler = new JwtTokenHandler();
+        var tokenHandler = new JwtSecurityTokenHandler();
         var securityToken = tokenHandler.CreateToken(tokenDescriptor);
         return tokenHandler.WriteToken(securityToken);
     }
 
     public static ClaimsPrincipal? ValidateToken(this IConfiguration configuration, string token)
     {
-        var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("JWT key not configured");
-        var key = Encoding.ASCII.GetBytes(jwtKey);
+        var key = GetJwtSigningKey(configuration);
 
-        var tokenHandler = new JwtTokenHandler();
+        var tokenHandler = new JwtSecurityTokenHandler();
         try
         {
             var principal = tokenHandler.ValidateToken(token, new TokenValidationParameters
@@ -115,5 +119,18 @@ public static class AuthenticationExtensions
         {
             return null;
         }
+    }
+
+    private static byte[] GetJwtSigningKey(IConfiguration configuration)
+    {
+        var jwtKey = configuration["Jwt:Key"];
+        if (string.IsNullOrWhiteSpace(jwtKey))
+            throw new InvalidOperationException("JWT signing key must be configured outside source control.");
+
+        var key = Encoding.UTF8.GetBytes(jwtKey);
+        if (key.Length < 32)
+            throw new InvalidOperationException("JWT signing key must contain at least 32 bytes.");
+
+        return key;
     }
 }
