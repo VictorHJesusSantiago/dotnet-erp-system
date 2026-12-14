@@ -1,11 +1,14 @@
 using ERP.Application.Interfaces;
 using ERP.Domain.Entities.Reporting;
+using ERP.Web.Extensions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ERP.Web.Controllers;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = "ManagerOrAbove")]
 public class DashboardsController : ControllerBase
 {
     private readonly IDashboardService _dashboardService;
@@ -27,9 +30,32 @@ public class DashboardsController : ControllerBase
         return Ok(dashboard);
     }
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] Dashboard dashboard)
+    public async Task<IActionResult> Create([FromBody] CreateDashboardRequest request)
     {
+        var ownerId = User.GetUserId();
+        if (string.IsNullOrWhiteSpace(ownerId)) return Forbid();
+
+        var dashboard = new Dashboard
+        {
+            Name = request.Name,
+            Description = request.Description,
+            OwnerId = ownerId,
+            IsDefault = false,
+            IsPublic = false,
+            LayoutColumns = request.LayoutColumns,
+            Theme = request.Theme,
+            Status = DashboardStatus.Draft,
+            SortOrder = request.SortOrder
+        };
+
         var result = await _dashboardService.CreateAsync(dashboard);
         return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
     }
 }
+
+public sealed record CreateDashboardRequest(
+    string Name,
+    string Description,
+    int LayoutColumns,
+    string? Theme,
+    int SortOrder);
